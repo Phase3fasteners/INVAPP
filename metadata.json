@@ -1,0 +1,5 @@
+{
+  "name": "Inventory Reorder Point Calculator",
+  "description": "An intelligent inventory management application that calculates reorder points based on usage and lead time, and leverages Gemini for actionable insights and analysis.",
+  "requestFramePermissions": []
+}
