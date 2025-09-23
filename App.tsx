@@ -6,36 +6,8 @@ import type { InventoryItem, AiAnalysis } from './types';
 import { getInventoryAnalysis } from './services/geminiService';
 import SparklesIcon from './components/icons/SparklesIcon';
 
-// Sample data to get started
-const initialData: InventoryItem[] = [
-    {
-        id: '1',
-        name: 'Blue T-Shirt (M)',
-        avgMonthlyUsage: 150,
-        maxMonthlyUsage: 240,
-        leadTimeDays: 14,
-        maxLeadTimeDays: 20,
-        currentStock: 150
-    },
-    {
-        id: '2',
-        name: 'Coffee Beans (1kg Bag)',
-        avgMonthlyUsage: 60,
-        maxMonthlyUsage: 150,
-        leadTimeDays: 7,
-        maxLeadTimeDays: 10,
-        currentStock: 30
-    },
-    {
-        id: '3',
-        name: 'Packing Boxes (Large)',
-        avgMonthlyUsage: 750,
-        maxMonthlyUsage: 1200,
-        leadTimeDays: 3,
-        maxLeadTimeDays: 5,
-        currentStock: 100
-    }
-];
+// Start with no sample data
+const initialData: InventoryItem[] = [];
 
 
 const App: React.FC = () => {
@@ -75,7 +47,7 @@ const App: React.FC = () => {
       <main className="container mx-auto px-4 py-8 md:py-12">
         <header className="text-center mb-12">
             <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white">
-                Inventory Intelligence
+                FASTENER INVENTORY INTELLIGENCE
             </h1>
             <p className="mt-4 text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
                 Calculate reorder points and get AI-powered insights to optimize your stock levels.
