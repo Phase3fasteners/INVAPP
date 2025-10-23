@@ -7,50 +7,42 @@ interface InventoryItemCardProps {
 }
 
 const InventoryItemCard: React.FC<InventoryItemCardProps> = ({ item, onDeleteItem }) => {
-  const avgDailyUsage = item.avgMonthlyUsage / 30;
   const maxDailyUsage = item.maxMonthlyUsage / 30;
+  const avgDailyUsage = item.avgMonthlyUsage / 30;
+  
+  const maxLeadTime = item.maxLeadTimeDays;
+  const avgLeadTime = (item.minLeadTimeDays + item.maxLeadTimeDays) / 2;
 
-  const safetyStock = (maxDailyUsage * item.maxLeadTimeDays) - (avgDailyUsage * item.leadTimeDays);
-  const reorderPoint = (avgDailyUsage * item.leadTimeDays) + safetyStock;
+  const safetyStock = (maxDailyUsage * maxLeadTime) - (avgDailyUsage * avgLeadTime);
+  const reorderPoint = (avgDailyUsage * avgLeadTime) + safetyStock;
+  const avgYearlyUsage = item.avgMonthlyUsage * 12;
 
-  const getStatus = () => {
-    if (item.currentStock <= 0) {
-      return {
-        label: 'Stockout',
-        color: 'bg-red-500 border-red-700 text-white',
-        textColor: 'text-red-500 dark:text-red-400'
-      };
-    }
-    if (item.currentStock <= reorderPoint) {
-      return {
-        label: 'Reorder',
-        color: 'bg-amber-400 border-amber-600 text-amber-900',
-        textColor: 'text-amber-500 dark:text-amber-400'
-      };
-    }
-    return {
-      label: 'OK',
-      color: 'bg-green-500 border-green-700 text-white',
-      textColor: 'text-green-500 dark:text-green-400'
-    };
-  };
+  const minSuggestedInventory = reorderPoint;
+  const maxSuggestedInventory = reorderPoint + item.avgMonthlyUsage;
 
-  const status = getStatus();
 
   return (
     <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700 p-6 flex flex-col justify-between transition-all hover:shadow-xl hover:scale-[1.02]">
       <div>
         <div className="flex justify-between items-start mb-4">
           <h3 className="text-xl font-bold text-slate-800 dark:text-white">{item.name}</h3>
-          <span className={`px-3 py-1 text-sm font-bold rounded-full ${status.color}`}>
-            {status.label}
-          </span>
         </div>
+
+        <div className="col-span-2 mb-4 p-4 bg-green-50 dark:bg-green-900/30 rounded-lg border border-green-200 dark:border-green-700/50">
+            <p className="font-bold text-green-800 dark:text-green-200 text-center">Suggested Initial Inventory</p>
+            <p className="font-extrabold text-2xl text-green-600 dark:text-green-400 text-center mt-1">
+                {Math.round(minSuggestedInventory)} – {Math.round(maxSuggestedInventory)}
+                <span className="text-lg font-semibold ml-1">units</span>
+            </p>
+        </div>
+
         <div className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm text-slate-600 dark:text-slate-300">
-            <p><span className="font-semibold text-slate-800 dark:text-slate-100">Current Stock:</span> {item.currentStock}</p>
-            <p className={`${status.textColor} font-bold`}><span className="font-semibold text-slate-800 dark:text-slate-100">Reorder Point:</span> {Math.round(reorderPoint)}</p>
-            <p><span className="font-semibold text-slate-800 dark:text-slate-100">Safety Stock:</span> {Math.round(safetyStock)}</p>
-            <p><span className="font-semibold text-slate-800 dark:text-slate-100">Lead Time:</span> {item.leadTimeDays} days</p>
+            <p className="text-indigo-500 dark:text-indigo-400 font-bold col-span-2"><span className="font-semibold text-slate-800 dark:text-slate-100">Reorder Point:</span> {Math.round(reorderPoint)} units</p>
+            <p><span className="font-semibold text-slate-800 dark:text-slate-100">Safety Stock:</span> {Math.round(safetyStock)} units</p>
+            <p><span className="font-semibold text-slate-800 dark:text-slate-100">Avg. Lead Time:</span> {avgLeadTime.toFixed(1)} days</p>
+            <p><span className="font-semibold text-slate-800 dark:text-slate-100">Avg. Monthly Usage:</span> {item.avgMonthlyUsage} units</p>
+            <p><span className="font-semibold text-slate-800 dark:text-slate-100">Max. Monthly Usage:</span> {item.maxMonthlyUsage} units</p>
+            <p className="col-span-2"><span className="font-semibold text-slate-800 dark:text-slate-100">Avg. Yearly Usage:</span> {Math.round(avgYearlyUsage)} units</p>
         </div>
       </div>
       <div className="mt-6 flex justify-end">

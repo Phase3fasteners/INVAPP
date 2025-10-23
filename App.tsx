@@ -45,11 +45,11 @@ const App: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200">
       <main className="container mx-auto px-4 py-8 md:py-12">
-        <header className="text-center mb-12">
-            <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white">
-                FASTENER INVENTORY INTELLIGENCE
+        <header className="text-center mb-8">
+            <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white">
+                STOCK LEVEL AND RE-ORDER AMOUNT BASED ON USAGE AND LEAD TIME
             </h1>
-            <p className="mt-4 text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+            <p className="mt-2 text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
                 Calculate reorder points and get AI-powered insights to optimize your stock levels.
             </p>
         </header>
@@ -60,7 +60,7 @@ const App: React.FC = () => {
 
         <section>
           <div className="flex flex-col md:flex-row justify-between items-center mb-8">
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-white">Current Inventory</h2>
+            <h2 className="text-3xl font-bold text-slate-900 dark:text-white">Estimated Inventory for a New Item</h2>
             <button
                 onClick={handleGetAnalysis}
                 disabled={inventory.length === 0}

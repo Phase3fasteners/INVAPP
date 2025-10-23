@@ -32,35 +32,35 @@ const AiInsightsModal: React.FC<AiInsightsModalProps> = ({ analysis, isLoading, 
         {isLoading && (
           <div className="flex flex-col items-center justify-center min-h-[300px]">
             <div className="animate-spin rounded-full h-16 w-16 border-b-4 border-indigo-500"></div>
-            <p className="text-slate-600 dark:text-slate-300 mt-4">Analyzing your inventory...</p>
+            <p className="text-slate-600 dark:text-slate-300 mt-4">Analyzing your inventory plan...</p>
           </div>
         )}
         
         {!isLoading && analysis && (
           <div className="space-y-8">
             <div>
-              <h3 className="text-xl font-semibold text-slate-700 dark:text-slate-200 mb-3 border-b-2 border-indigo-300 dark:border-indigo-700 pb-2">Most Critical Item</h3>
+              <h3 className="text-xl font-semibold text-slate-700 dark:text-slate-200 mb-3 border-b-2 border-indigo-300 dark:border-indigo-700 pb-2">Highest Risk Item</h3>
               <div className="bg-red-100 dark:bg-red-900/30 border-l-4 border-red-500 p-4 rounded-r-lg">
-                <p className="text-lg font-bold text-red-800 dark:text-red-200">{analysis.mostCriticalItem.name}</p>
-                <p className="text-red-700 dark:text-red-300 mt-1">{analysis.mostCriticalItem.reason}</p>
+                <p className="text-lg font-bold text-red-800 dark:text-red-200">{analysis.highestRiskItem.name}</p>
+                <p className="text-red-700 dark:text-red-300 mt-1">{analysis.highestRiskItem.reason}</p>
               </div>
             </div>
 
             <div>
-              <h3 className="text-xl font-semibold text-slate-700 dark:text-slate-200 mb-3 border-b-2 border-amber-300 dark:border-amber-700 pb-2">Items to Reorder</h3>
-              {analysis.itemsToReorder.length > 0 ? (
+              <h3 className="text-xl font-semibold text-slate-700 dark:text-slate-200 mb-3 border-b-2 border-amber-300 dark:border-amber-700 pb-2">Reorder Point Recommendations</h3>
+              {analysis.reorderRecommendations.length > 0 ? (
                 <ul className="space-y-3">
-                  {analysis.itemsToReorder.map(item => (
+                  {analysis.reorderRecommendations.map(item => (
                     <li key={item.name} className="bg-amber-100 dark:bg-amber-900/30 p-4 rounded-lg flex justify-between items-center">
                       <span className="font-semibold text-amber-800 dark:text-amber-200">{item.name}</span>
                       <span className="text-sm text-amber-700 dark:text-amber-300">
-                        Stock: {item.currentStock} / Reorder Point: {item.reorderPoint}
+                        Recommended Reorder Point: {item.reorderPoint}
                       </span>
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="text-slate-500 dark:text-slate-400">No items currently require reordering. Great job!</p>
+                <p className="text-slate-500 dark:text-slate-400">Add items to get recommendations.</p>
               )}
             </div>
 

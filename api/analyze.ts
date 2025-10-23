@@ -32,24 +32,28 @@ export default async function handler(req: Request): Promise<Response> {
     }
     
     const inventoryDataForPrompt = inventory.map(item => {
-        const avgDailyUsage = item.avgMonthlyUsage / 30;
         const maxDailyUsage = item.maxMonthlyUsage / 30;
-        const safetyStock = (maxDailyUsage * item.maxLeadTimeDays) - (avgDailyUsage * item.leadTimeDays);
-        const reorderPoint = (avgDailyUsage * item.leadTimeDays) + safetyStock;
+        const avgDailyUsage = item.avgMonthlyUsage / 30;
+        const avgLeadTime = (item.minLeadTimeDays + item.maxLeadTimeDays) / 2;
+        const safetyStock = (maxDailyUsage * item.maxLeadTimeDays) - (avgDailyUsage * avgLeadTime);
+        const reorderPoint = (avgDailyUsage * avgLeadTime) + safetyStock;
         return {
             name: item.name,
-            currentStock: item.currentStock,
             reorderPoint: Math.round(reorderPoint)
         };
     });
   
     const prompt = `
-      You are an expert inventory management analyst. Based on the following inventory data, provide a concise analysis.
-  
-      Inventory Data:
+      You are an expert inventory management consultant helping a user plan for new inventory items. 
+      Based on the following data, which includes item names and their calculated reorder points, provide a concise analysis for planning purposes.
+
+      Inventory Data (reorder points are calculated based on usage and lead time to provide a buffer):
       ${JSON.stringify(inventoryDataForPrompt, null, 2)}
-  
-      Analyze the data and identify the most critical item needing attention, list all items that should be reordered, and provide general advice.
+
+      Your task is to:
+      1. Identify the item with the highest risk (named "highestRiskItem"). This could be due to a high reorder point, implying high demand or long lead times. Explain your reasoning briefly.
+      2. Provide a list of all items and their recommended reorder points for easy reference (named "reorderRecommendations").
+      3. Offer one or two sentences of general advice for establishing initial stock for these new items (named "generalAdvice").
     `;
     
     const response = await ai.models.generateContent({
@@ -60,27 +64,26 @@ export default async function handler(req: Request): Promise<Response> {
         responseSchema: {
           type: Type.OBJECT,
           properties: {
-            mostCriticalItem: {
+            highestRiskItem: {
               type: Type.OBJECT,
               properties: {
-                name: { type: Type.STRING, description: 'The name of the most critical item.' },
-                reason: { type: Type.STRING, description: 'A brief explanation of why this item is the most critical.' }
+                name: { type: Type.STRING, description: 'The name of the item with the highest risk of stocking out if not managed carefully.' },
+                reason: { type: Type.STRING, description: 'A brief explanation of why this item is high-risk.' }
               }
             },
-            itemsToReorder: {
+            reorderRecommendations: {
               type: Type.ARRAY,
               items: {
                 type: Type.OBJECT,
                 properties: {
                   name: { type: Type.STRING },
-                  currentStock: { type: Type.INTEGER },
                   reorderPoint: { type: Type.INTEGER }
                 }
               }
             },
             generalAdvice: {
               type: Type.STRING,
-              description: 'One or two sentences of general advice for improving inventory management.'
+              description: 'One or two sentences of general advice for establishing initial stock for new items.'
             }
           }
         }

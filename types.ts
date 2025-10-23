@@ -3,19 +3,17 @@ export interface InventoryItem {
   name: string;
   avgMonthlyUsage: number;
   maxMonthlyUsage: number;
-  leadTimeDays: number;
+  minLeadTimeDays: number;
   maxLeadTimeDays: number;
-  currentStock: number;
 }
 
 export interface AiAnalysis {
-  mostCriticalItem: {
+  highestRiskItem: {
     name: string;
     reason: string;
   };
-  itemsToReorder: {
+  reorderRecommendations: {
     name: string;
-    currentStock: number;
     reorderPoint: number;
   }[];
   generalAdvice: string;
