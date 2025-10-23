@@ -5,6 +5,7 @@ export interface InventoryItem {
   maxMonthlyUsage: number;
   minLeadTimeDays: number;
   maxLeadTimeDays: number;
+  minOrderQuantity: number;
 }
 
 export interface AiAnalysis {

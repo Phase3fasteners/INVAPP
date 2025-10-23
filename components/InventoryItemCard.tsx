@@ -20,6 +20,8 @@ const InventoryItemCard: React.FC<InventoryItemCardProps> = ({ item, onDeleteIte
   const minSuggestedInventory = reorderPoint;
   const maxSuggestedInventory = reorderPoint + item.avgMonthlyUsage;
 
+  const monthlyOrderTarget = item.avgMonthlyUsage + reorderPoint;
+
 
   return (
     <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700 p-6 flex flex-col justify-between transition-all hover:shadow-xl hover:scale-[1.02]">
@@ -28,12 +30,21 @@ const InventoryItemCard: React.FC<InventoryItemCardProps> = ({ item, onDeleteIte
           <h3 className="text-xl font-bold text-slate-800 dark:text-white">{item.name}</h3>
         </div>
 
-        <div className="col-span-2 mb-4 p-4 bg-green-50 dark:bg-green-900/30 rounded-lg border border-green-200 dark:border-green-700/50">
+        <div className="mb-4 p-4 bg-green-50 dark:bg-green-900/30 rounded-lg border border-green-200 dark:border-green-700/50">
             <p className="font-bold text-green-800 dark:text-green-200 text-center">Suggested Initial Inventory</p>
             <p className="font-extrabold text-2xl text-green-600 dark:text-green-400 text-center mt-1">
                 {Math.round(minSuggestedInventory)} – {Math.round(maxSuggestedInventory)}
                 <span className="text-lg font-semibold ml-1">units</span>
             </p>
+        </div>
+
+        <div className="mb-4 p-4 bg-blue-50 dark:bg-blue-900/30 rounded-lg border border-blue-200 dark:border-blue-700/50">
+            <p className="font-bold text-blue-800 dark:text-blue-200 text-center">Monthly Order Target</p>
+            <p className="font-extrabold text-2xl text-blue-600 dark:text-blue-400 text-center mt-1">
+                {Math.round(monthlyOrderTarget)}
+                <span className="text-lg font-semibold ml-1">units</span>
+            </p>
+            <p className="text-xs text-blue-600 dark:text-blue-300 text-center mt-1">Target inventory for a monthly reorder cycle.</p>
         </div>
 
         <div className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm text-slate-600 dark:text-slate-300">
@@ -42,7 +53,8 @@ const InventoryItemCard: React.FC<InventoryItemCardProps> = ({ item, onDeleteIte
             <p><span className="font-semibold text-slate-800 dark:text-slate-100">Avg. Lead Time:</span> {avgLeadTime.toFixed(1)} days</p>
             <p><span className="font-semibold text-slate-800 dark:text-slate-100">Avg. Monthly Usage:</span> {item.avgMonthlyUsage} units</p>
             <p><span className="font-semibold text-slate-800 dark:text-slate-100">Max. Monthly Usage:</span> {item.maxMonthlyUsage} units</p>
-            <p className="col-span-2"><span className="font-semibold text-slate-800 dark:text-slate-100">Avg. Yearly Usage:</span> {Math.round(avgYearlyUsage)} units</p>
+            <p><span className="font-semibold text-slate-800 dark:text-slate-100">Avg. Yearly Usage:</span> {Math.round(avgYearlyUsage)} units</p>
+            <p><span className="font-semibold text-slate-800 dark:text-slate-100">Min. Order Qty:</span> {item.minOrderQuantity} units</p>
         </div>
       </div>
       <div className="mt-6 flex justify-end">
